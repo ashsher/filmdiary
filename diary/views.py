@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .services import search_movies
 
 # Create your views here.
 def home(request):
@@ -9,3 +10,11 @@ def diary_page(request):
 
 def about(request):
     return render(request, 'diary/about.html')
+
+def search(request):
+    query = request.GET.get('q', '').strip()
+    results = search_movies(query) if query else []
+    return render(request, 'diary/search.html', {
+        'query': query,
+        'results': results,
+    })

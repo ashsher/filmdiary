@@ -1,0 +1,35 @@
+{% extends 'diary/base.html' %}
+
+{% block title %} — Search{% endblock %}
+
+{% block content %}
+<h1>Search movies & series</h1>
+
+<form method="get" action="{% url 'search' %}">
+    <input type="text" name="q" value="{{ query }}" placeholder="e.g. Inception" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+{% if query %}
+    <h2>Results for "{{ query }}"</h2>
+    {% if results %}
+        <ul style="list-style: none; padding: 0;">
+        {% for movie in results %}
+            <li style="display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; border: 1px solid #eee; border-radius: 8px;">
+                {% if movie.poster_url %}
+                    <img src="{{ movie.poster_url }}" alt="" style="width: 100px;">
+                {% endif %}
+                <div>
+                    <strong>{{ movie.title }}</strong>
+                    {% if movie.release_year %}({{ movie.release_year }}){% endif %}
+                    <em>[{{ movie.media_type }}]</em>
+                    <p style="margin: 0.25rem 0 0; color: #555;">{{ movie.overview|truncatewords:30 }}</p>
+                </div>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No results.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
